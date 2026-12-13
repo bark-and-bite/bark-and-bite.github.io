@@ -1,0 +1,8 @@
+{% set src = "photos/" ~ p.slug ~ ".webp" %}
+{% set m = get_image_metadata(path="static/" ~ src) %}
+<a class="ware leather{% if m.width > m.height %} wide{% endif %}" href="{{ p.permalink }}" style="--w: {{ m.width }}; --h: {{ m.height }}">
+  <img src="{{ get_url(path=src) }}" width="{{ m.width }}" height="{{ m.height }}" alt="{{ p.extra.alt }}" loading="lazy">
+  <h4>{{ p.title }}</h4>
+  <p>{{ p.description }}</p>
+  {% if p.extra.price %}<p class="price">{{ p.extra.price }}</p>{% endif %}
+</a>

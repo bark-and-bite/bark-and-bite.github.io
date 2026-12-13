@@ -1,0 +1,428 @@
+$md: 768px
+$lg: 992px
+
+@mixin from($width)
+  @media (min-width: $width)
+    @content
+
+@mixin below($width)
+  @media (max-width: ($width - .02px))
+    @content
+
+@mixin font($family, $file, $weight, $style: normal)
+  @font-face
+    font-family: $family
+    src: url("fonts/#{$file}.woff2") format("woff2")
+    font-weight: $weight
+    font-style: $style
+    font-display: swap
+
+// Bootstrap's "primary" theme color, used by the buttons
+@mixin primary($color, $contrast)
+  --bs-primary-bg: #{$color}
+  --bs-primary-fg: #{$color}
+  --bs-primary-border: #{$color}
+  --bs-primary-contrast: #{$contrast}
+  --bs-primary-focus-ring: #{$color}
+
+@include font("Grenze Gotisch", "gotisch", 100 900)
+@include font(Grenze, "grenze-400-normal", 400)
+@include font(Grenze, "grenze-400-italic", 400, italic)
+@include font(Grenze, "grenze-600-normal", 600)
+
+// Bootstrap tokens. These sit outside any layer so they win over its defaults.
+:root
+  color-scheme: light
+  // dark leather
+  --hide: #34170c
+  // average of stone.webp, shown while it loads
+  --stone: #35363a
+  --ink: #29150e
+  // rubric red
+  --madder: #7a1a10
+  --brass: #d3a75a
+  --gotisch: "Grenze Gotisch", "Old English Text MT", serif
+
+  --bs-body-font-family: Grenze, Georgia, serif
+  --bs-body-font-size: 1.1875rem
+  --bs-body-line-height: 1.5
+  --bs-bg-body: var(--stone)
+  --bs-fg-body: var(--ink)
+  --bs-link-color: var(--ink)
+  --bs-link-hover-color: var(--madder)
+  --bs-focus-ring-offset: 3px
+  @include primary(var(--madder), #fbf3e4)
+
+// On leather, buttons turn to brass.
+.leather
+  --bs-fg-body: #f1e5d0
+  --bs-link-color: #f1e5d0
+  --bs-link-hover-color: var(--brass)
+  @include primary(var(--brass), #26100a)
+  color: #f1e5d0
+
+@layer custom
+  html
+    scroll-behavior: smooth
+
+  body
+    overflow-x: clip
+    background: var(--stone) url("img/stone.webp") 50% 0 / 1100px
+
+  .container
+    max-width: 1240px
+    padding-inline: 1.25rem
+
+  h1, h2, h3, .wordmark
+    font-family: var(--gotisch)
+    font-weight: 600
+    line-height: 1
+    text-wrap: balance
+
+  h2
+    font-size: clamp(2.5rem, 5vw, 3.75rem)
+    margin-bottom: 1rem
+
+  .lede
+    font-size: 1.375rem
+    line-height: 1.42
+    max-width: 32em
+    text-wrap: pretty
+
+  .btn
+    --bs-btn-border-radius: 3px
+    font-size: 1.1875rem
+    font-weight: 600
+
+  .price
+    color: var(--brass)
+    font-weight: 600
+
+  .leather
+    position: relative
+    background: var(--hide) url("img/leather.webp") 0 0 / 600px
+    box-shadow: 0 0 26px #000c
+
+  // Thread along the edges of the big hides
+  .cover::after, .table-cat::before, .table-cat::after, .backcover::before
+    content: ""
+    position: absolute
+    left: 0
+    right: 0
+    height: 9px
+    background: url("img/stitch.webp") 50% 0 / auto 100% repeat-x
+
+  .cover::after, .table-cat::after
+    bottom: 14px
+
+  .table-cat::before, .backcover::before
+    top: 14px
+
+  // Gray relief blended into the hide, so the leaves read as tooled
+  .spray
+    mix-blend-mode: hard-light
+
+  .site-nav
+    display: flex
+    flex-wrap: wrap
+    align-items: baseline
+    justify-content: space-between
+    gap: .25rem 2rem
+    padding-block: 1.25rem
+
+    a
+      text-decoration: none
+      padding-block: .25rem
+
+    .links
+      display: flex
+      gap: 1.5rem
+
+      a:hover
+        text-decoration: underline
+        text-underline-offset: .25em
+
+  .wordmark
+    font-size: 2rem
+    color: var(--brass)
+
+  // ---- Front cover ----
+  .cover
+    overflow: clip
+    padding-bottom: 24px
+
+    .wordmark
+      visibility: hidden
+
+      @include below($md)
+        display: none
+
+  .hero
+    display: grid
+    gap: 3rem
+    padding-block: 1rem 5rem
+
+    @include from($lg)
+      grid-template-columns: 1.15fr 1fr
+      align-items: center
+      min-height: min(78vh, 760px)
+
+    h1
+      font-size: clamp(5.5rem, 15vw, 12.5rem)
+      line-height: .74
+      margin: 0 0 2.25rem
+      font-weight: 700
+      color: var(--brass)
+      text-shadow: 0 -2px 1px #1a0805, 0 1px 0 #f7dca455
+
+    .lede
+      margin-bottom: 2rem
+
+  .niche
+    position: relative
+    display: block
+    width: min(74%, 400px)
+    margin-inline: auto
+
+    @include from($lg)
+      width: min(100%, 400px)
+
+    .spray
+      position: absolute
+      left: 50%
+      bottom: -17%
+      width: 215%
+      max-width: none
+      height: auto
+      translate: -50% 0
+
+  // Pointed arch
+  .arch
+    position: relative
+    display: block
+    aspect-ratio: 3 / 4.35
+    padding: 10px
+    background: var(--brass)
+    clip-path: shape(from 0 100%, vline to 38%, curve to 50% 0 with 0 16% / 28% 6%, curve to 100% 38% with 72% 6% / 100% 16%, vline to 100%, close)
+
+    img
+      width: 100%
+      height: 100%
+      object-fit: cover
+      object-position: 50% 100%
+      clip-path: inherit
+
+  // ---- Wares ----
+  #wares
+    padding-block: 5rem 6rem
+
+  .rubric
+    color: var(--brass)
+    font-size: clamp(2.25rem, 4vw, 3rem)
+    margin: 0 0 1.5rem
+    text-shadow: 0 2px 2px #000, 0 0 14px #000c
+
+  .shelf
+    display: grid
+    grid-template-columns: 1fr 1fr
+    gap: 2rem 1.25rem
+
+    + .rubric
+      margin-top: 4.5rem
+
+  // Panels of leather hung on the wall
+  .ware, .half, .particulars
+    border-radius: 4px
+    overflow: hidden
+    box-shadow: 0 1px 0 #ffffff1f inset, 0 8px 22px #000c
+
+  .ware
+    display: block
+    text-decoration: none
+    min-width: 0
+
+    img
+      width: 100%
+      height: auto
+      aspect-ratio: 3 / 4
+      object-fit: cover
+      margin-bottom: .9rem
+
+    h4
+      font-size: 1.375rem
+      font-weight: 600
+      line-height: 1.15
+      margin-block: 0 .25rem
+      text-decoration: underline transparent
+      text-underline-offset: .18em
+      transition: text-decoration-color .2s
+
+    &:hover h4
+      text-decoration-color: currentColor
+
+    p
+      margin: 0
+      line-height: 1.35
+
+    h4, p
+      margin-inline: 1rem
+
+    > :last-child
+      margin-bottom: 1.1rem
+
+  // Photos keep their own shape and share one height
+  @include from($md)
+    .shelf
+      display: flex
+      gap: 1.5rem
+
+    .ware
+      flex: calc(var(--w) / var(--h)) 1 0
+
+      img
+        aspect-ratio: var(--w) / var(--h)
+
+  @include below($md)
+    .shelf
+      grid-auto-flow: dense
+
+      .ware.wide
+        grid-column: 1 / -1
+
+    .ware.wide img
+      aspect-ratio: 4 / 3
+
+    .shelf .ware:last-child:nth-child(odd)
+      grid-column: 1 / -1
+
+      img
+        aspect-ratio: 1
+
+  // ---- Cat ----
+  .table-cat
+    padding-block: 6rem
+
+    .row
+      row-gap: 2rem
+
+    img
+      width: 100%
+      height: auto
+      border-radius: 3px
+
+    h2
+      font-size: clamp(4rem, 9vw, 7.5rem)
+      line-height: .85
+
+  // ---- Craft ----
+  .craft
+    padding-block: 6rem
+    display: grid
+    gap: 4rem
+
+  .half
+    display: grid
+    align-items: center
+
+    > div
+      padding: 1.75rem 1.5rem 2rem
+
+    img
+      display: block
+      width: 100%
+      height: auto
+
+    p
+      max-width: 30em
+      margin: 0
+
+    @include from($md)
+      grid-template-columns: 7fr 5fr
+
+      > div
+        padding: 2rem clamp(1.5rem, 4vw, 3.5rem)
+
+      &:nth-child(even)
+        grid-template-columns: 5fr 7fr
+
+        img
+          order: 2
+
+  // ---- One piece ----
+  .piece
+    padding-block: 3.5rem 6rem
+
+    .row
+      row-gap: 2rem
+      margin-bottom: 5rem
+
+    h1
+      font-size: clamp(3rem, 6vw, 4.75rem)
+      line-height: .92
+      margin-bottom: 1rem
+
+  .pictures
+    display: grid
+    gap: 1.5rem
+    align-content: start
+
+    img
+      width: 100%
+      height: auto
+      border-radius: 3px
+      box-shadow: 0 8px 22px #000c
+
+  .particulars
+    padding: 2rem 1.75rem 2.25rem
+
+    @include from($lg)
+      position: sticky
+      top: 2rem
+
+    ul
+      padding-left: 1.1em
+      margin-bottom: 2rem
+
+    li::marker
+      color: var(--brass)
+
+  // ---- Back cover ----
+  .backcover
+    overflow: clip
+    padding-top: 32px
+
+    .spray
+      display: block
+      position: relative
+      left: 50%
+      translate: -50% 0
+      width: min(820px, 120vw)
+      max-width: none
+      height: auto
+      margin: 0 0 -3.5rem
+
+  .commission
+    padding-block: 6rem 3rem
+    row-gap: 1.5rem
+
+  .asks
+    font-size: 1.25rem
+    padding-left: 1.1em
+    margin-bottom: 2rem
+
+    li
+      padding-block: .2rem
+
+    li::marker
+      color: var(--brass)
+
+  .address
+    margin: 1rem 0 0
+    user-select: all
+
+  @media (prefers-reduced-motion: reduce)
+    html
+      scroll-behavior: auto
+
+    .ware h4
+      transition: none

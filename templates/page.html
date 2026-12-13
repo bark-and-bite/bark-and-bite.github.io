@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} | {{ config.title }}{% endblock %}
+{% block description %}{{ page.description }}{% endblock %}
+{% block og_title %}{{ page.title }}{% endblock %}
+{% block og_description %}{{ page.description }}{% endblock %}
+{% block og_image %}{{ get_url(path='photos/' ~ page.slug ~ '.webp') }}{% endblock %}
+{% block body %}
+{% set photo = "photos/" ~ page.slug ~ ".webp" %}
+{% set close = "photos/" ~ page.slug ~ "-detail.webp" %}
+{% set m = get_image_metadata(path="static/" ~ photo) %}
+{% set c = get_image_metadata(path="static/" ~ close, allow_missing=true) %}
+<article class="container piece">
+  <div class="row">
+    <div class="lg:col-7 pictures">
+      <img src="{{ get_url(path=photo) }}" width="{{ m.width }}" height="{{ m.height }}" alt="{{ page.extra.alt }}">
+      {% if c %}
+      <img src="{{ get_url(path=close) }}" width="{{ c.width }}" height="{{ c.height }}" alt="Close view of the {{ page.title | lower }}" loading="lazy">
+      {% endif %}
+    </div>
+    <div class="lg:col-5">
+      <div class="particulars leather">
+        <h1>{{ page.title }}</h1>
+        <p class="price">{% if page.extra.price %}{{ page.extra.price }}{% else %}Price on request{% endif %}</p>
+        <div class="lede">{{ page.content | safe }}</div>
+        <ul>{% for f in page.extra.features %}<li>{{ f }}</li>{% endfor %}</ul>
+        <a class="btn btn-solid btn-lg theme-primary" href="mailto:{{ config.extra.email }}?subject={{ page.title | urlencode }}">Ask about this piece</a>
+      </div>
+    </div>
+  </div>
+  <h2 class="rubric">More wares</h2>
+  <div class="shelf">
+    {% set wares = get_section(path="wares/_index.md") %}
+    {% set_global shown = 0 %}
+    {% for p in wares.pages %}{% if p.permalink != page.permalink and p.extra.group == page.extra.group and shown < 3 %}
+    {% set_global shown = shown + 1 %}
+    {% include "card.html" %}
+    {% endif %}{% endfor %}
+    {% for p in wares.pages %}{% if p.extra.group != page.extra.group and shown < 3 %}
+    {% set_global shown = shown + 1 %}
+    {% include "card.html" %}
+    {% endif %}{% endfor %}
+  </div>
+</article>
+{% endblock %}

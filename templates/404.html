@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Page not found | {{ config.title }}{% endblock %}
+{% block body %}
+<div class="container piece">
+  <div class="particulars leather">
+  <h1>No page here</h1>
+  <p class="lede">The address may have changed. All the wares are on the home page.</p>
+  <a class="btn btn-solid btn-lg theme-primary" href="{{ get_url(path='/') }}#wares">See the wares</a>
+  </div>
+</div>
+{% endblock %}

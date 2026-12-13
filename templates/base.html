@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ config.title }} | Hand-tooled leather{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ config.description }}{% endblock %}">
+  <meta name="theme-color" content="#2b110a">
+  <meta property="og:site_name" content="{{ config.title }}">
+  <meta property="og:title" content="{% block og_title %}{{ config.title }}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{{ config.description }}{% endblock %}">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="{% block og_image %}{{ get_url(path='img/share.jpg') }}{% endblock %}">
+  <link rel="icon" type="image/svg+xml" href="{{ get_url(path='favicon.svg') }}">
+  <link rel="preload" href="{{ get_url(path='fonts/gotisch.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ get_url(path='fonts/grenze-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ get_url(path='vendor/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ get_url(path='site.css', cachebust=true) }}">
+</head>
+<body>
+<a class="visually-hidden-focusable" href="#main">Skip to content</a>
+<header class="leather {% block header_class %}{% endblock %}">
+  <nav class="container site-nav" aria-label="Main">
+    <a class="wordmark" href="{{ get_url(path='/') }}">{{ config.title }}</a>
+    <div class="links">
+      <a href="{{ get_url(path='/') }}#wares">Wares</a>
+      <a href="{{ get_url(path='/') }}#craft">Craft</a>
+      <a href="#commission">Commission</a>
+    </div>
+  </nav>
+  {% block hero %}{% endblock %}
+</header>
+<main id="main">
+{% block body %}{% endblock %}
+</main>
+<footer id="commission" class="leather backcover">
+  <div class="container">
+    <div class="row commission">
+      <div class="lg:col-6">
+        <h2>Have something made</h2>
+        <p class="lede">Every piece here can be a starting point. Write with what you have in mind, and say:</p>
+      </div>
+      <div class="lg:col-6">
+        <ul class="asks">
+          <li>What it has to hold, with measurements if you have them</li>
+          <li>Where you will wear it, and your belt width</li>
+          <li>Carved, stamped or plain</li>
+          <li>Colors for the leather and the thread</li>
+          <li>The date you need it by</li>
+        </ul>
+        <a class="btn btn-solid btn-lg theme-primary" href="mailto:{{ config.extra.email }}?subject=A%20commission">Write to the workshop</a>
+        <p class="address">{{ config.extra.email }}</p>
+      </div>
+    </div>
+  </div>
+  <img class="spray" src="{{ get_url(path='img/oak-spray.webp') }}" width="1400" height="720" alt="" loading="lazy">
+</footer>
+</body>
+</html>

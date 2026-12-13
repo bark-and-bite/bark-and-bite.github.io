@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block header_class %}cover{% endblock %}
+{% block hero %}
+<div class="container hero">
+  <div class="hero-text">
+    <h1>Bark <span class="amp">&amp;</span> Bite</h1>
+    <p class="lede">Hand-tooled leather pouches, belts and holsters, carved, stitched and dyed to be worn hard.</p>
+    <div class="d-flex flex-wrap gap-3">
+      <a class="btn btn-solid btn-lg theme-primary" href="#wares">See the wares</a>
+      <a class="btn btn-outline btn-lg theme-primary" href="#commission">Have something made</a>
+    </div>
+  </div>
+  <a class="niche" href="{{ get_url(path='@/wares/oakleaf-belt-pouch.md') }}">
+    <img class="spray" src="{{ get_url(path='img/oak-spray.webp') }}" width="1400" height="720" alt="">
+    <span class="arch"><img src="{{ get_url(path='photos/oakleaf-belt-pouch.webp') }}" width="860" height="1147" alt="A dark brown leather pouch carved with oak leaves and acorns, closed by a brass buckle" fetchpriority="high"></span>
+  </a>
+</div>
+{% endblock %}
+
+{% block body %}
+{% set wares = get_section(path="wares/_index.md") %}
+<section id="wares" class="container">
+  <h2 class="visually-hidden">Wares</h2>
+  {% for g in config.extra.groups %}
+  <h3 class="rubric">{{ g }}</h3>
+  <div class="shelf">
+    {% for p in wares.pages %}{% if p.extra.group == g %}
+    {% include "card.html" %}
+    {% endif %}{% endfor %}
+  </div>
+  {% endfor %}
+</section>
+
+{% set cat = get_page(path=config.extra.feature) %}
+<section class="leather table-cat">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="md:col-5">
+        <img src="{{ get_url(path='photos/' ~ cat.slug ~ '.webp') }}" width="719" height="1080" alt="{{ cat.extra.alt }}" loading="lazy">
+      </div>
+      <div class="md:col-6 md:offset-1">
+        <h2>{{ cat.title }}</h2>
+        <div class="lede">{{ cat.content | safe }}</div>
+        <a class="btn btn-solid btn-lg theme-primary" href="{{ cat.permalink }}">Meet the cat</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="craft" class="container craft">
+  <div class="half leather">
+    <img src="{{ get_url(path='photos/oakleaf-belt-pouch-detail.webp') }}" width="580" height="435" alt="Close view of carved oak leaves and acorns with a dark stamped background" loading="lazy">
+    <div>
+      <h2>The bark</h2>
+      <p>The surface is cut and stamped by hand. Outlines go in with a knife, the background is beaten down around them, and dye settles into the low places until the leaves stand up from the hide.</p>
+    </div>
+  </div>
+  <div class="half leather">
+    <img src="{{ get_url(path='photos/double-layer-belt-detail.webp') }}" width="640" height="480" alt="Close view of cream stitching, a textured buckle and punched holes on a tan belt" loading="lazy">
+    <div>
+      <h2>The bite</h2>
+      <p>Then come the parts that hold. Heavy thread pulled down into the edge, metal buckles and rivets, and leather thick enough to keep its shape with weight hanging from it.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

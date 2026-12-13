@@ -1,0 +1,11 @@
+# The address the site will be served from.
+base_url = "https://barkandbite.com"
+title = "Bark & Bite"
+description = "Hand-tooled leather pouches, belts and holsters, made to order."
+compile_sass = true
+build_search_index = false
+
+[extra]
+email = "hello@barkandbite.com"     # every "ask" button writes to this address
+groups = ["Pouches", "Belts and holsters"]   # rows on the home page, in order; the cat tray has its own section
+feature = "wares/cat-tray.md"
