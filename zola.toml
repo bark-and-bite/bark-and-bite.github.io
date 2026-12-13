@@ -1,5 +1,5 @@
 # The address the site will be served from.
-base_url = "https://barkandbite.com"
+base_url = "https://bark-and-bite.github.io"
 title = "Bark & Bite"
 description = "Hand-tooled leather pouches, belts and holsters, made to order."
 compile_sass = true

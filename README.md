@@ -1,5 +1,7 @@
 # Bark & Bite
 
+https://bark-and-bite.github.io
+
 Marketing site for hand-tooled leather, built with [Zola](https://www.getzola.org) 0.23 and Bootstrap 6.
 
     zola serve     # preview at http://127.0.0.1:1111
